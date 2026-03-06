@@ -1,0 +1,28 @@
+[tool.poetry]
+name = "toxicity-score-cli"
+version = "0.1.0"
+description = "本地文本毒性检测 CLI 工具"
+authors = ["Chance Dean <novelnexusai@outlook.com>"]
+readme = "README.md"
+license = "Apache-2.0"
+packages = [{include = "toxicity_score_cli", from = "src"}]
+
+[tool.poetry.dependencies]
+python = "^3.8"
+transformers = "^4.35.0"
+torch = "^2.1.0"
+typer = "^0.9.0"
+rich = "^13.7.0"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^7.4.0"
+pytest-cov = "^4.1.0"
+black = "^23.11.0"
+ruff = "^0.1.6"
+
+[tool.poetry.scripts]
+toxicity-score-cli = "toxicity_score_cli.cli:main"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
