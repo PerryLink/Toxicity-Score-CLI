@@ -24,7 +24,8 @@ A local text toxicity detection CLI tool - Privacy-focused, fast response, fully
 ### Installation | 安装
 
 ```bash
-pip install toxicity-score-cli
+pip install "git+https://github.com/PerryLink/Toxicity-Score-CLI.git"
+# （PyPI 未发布，源码直装）
 ```
 
 Or install from source | 或从源码安装:
