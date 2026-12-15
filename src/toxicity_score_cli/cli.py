@@ -20,7 +20,9 @@ def score(
     file: Optional[Path] = typer.Option(None, "--file", "-f", help="包含文本的文件（每行一个）"),
     batch: bool = typer.Option(False, "--batch", "-b", help="批量模式（表格输出）"),
     model: str = typer.Option("unitary/toxic-bert", "--model", "-m", help="使用的模型"),
-    no_animation: bool = typer.Option(False, "--no-animation", help="禁用动画效果")
+    no_animation: bool = typer.Option(
+        False, "--no-animation", help="禁用加载/处理进度指示（适合脚本）"
+    )
 ):
     """检测文本的毒性分数"""
 
