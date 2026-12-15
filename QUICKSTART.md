@@ -5,14 +5,15 @@
 ### 方法 1: 使用 pip（推荐）
 
 ```bash
-cd D:\100project\127-toxicity-score-cli
+git clone https://github.com/PerryLink/Toxicity-Score-CLI.git
+cd Toxicity-Score-CLI
 pip install -e .
 ```
 
 ### 方法 2: 使用 Poetry
 
 ```bash
-cd D:\100project\127-toxicity-score-cli
+cd Toxicity-Score-CLI
 poetry install
 poetry shell
 ```
@@ -73,7 +74,7 @@ python -m toxicity_score_cli info
 python -m toxicity_score_cli score "你好世界" --model citizenlab/distilbert-base-multilingual-cased-toxicity
 ```
 
-### 禁用动画（用于脚本）
+### 禁用加载动画（用于脚本）
 
 ```bash
 python -m toxicity_score_cli score "text" --no-animation
@@ -82,17 +83,20 @@ python -m toxicity_score_cli score "text" --no-animation
 ## 运行测试
 
 ```bash
-# 安装开发依赖
-pip install -e ".[dev]"
+# 开发依赖声明在 Poetry 的 dev 组中
+poetry install
+# 或使用 pip：
+# pip install -e .
+# pip install pytest pytest-cov
 
-# 运行所有测试
+# 运行测试（默认跳过需要下载模型的 slow 测试）
 pytest
 
 # 运行测试并显示覆盖率
 pytest --cov=toxicity_score_cli --cov-report=html
 
-# 跳过慢速测试（需要下载模型的测试）
-pytest -m "not slow"
+# 显式运行需要下载模型的慢速测试
+pytest -m slow
 ```
 
 ## 预期输出示例

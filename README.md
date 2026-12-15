@@ -81,7 +81,7 @@ toxicity-score-cli info
 - `--file, -f`: Specify input file (one text per line) | 指定输入文件（每行一个文本）
 - `--batch, -b`: Enable batch mode with table output | 启用批量模式，表格输出
 - `--model, -m`: Specify model to use (default: unitary/toxic-bert) | 指定使用的模型（默认：unitary/toxic-bert）
-- `--no-animation`: Disable animation effects | 禁用动画效果
+- `--no-animation`: Disable loading/progress spinners (useful in scripts) | 禁用加载/处理进度指示（适合脚本）
 
 ### Example Workflow | 示例工作流
 
@@ -132,11 +132,19 @@ toxicity-score-cli/
 ## Development | 开发
 
 ```bash
-# Install dependencies | 安装依赖
-pip install -e ".[dev]"
+# Development install (dev tools live in the Poetry dev group) | 开发安装（开发依赖在 Poetry dev 组）
+poetry install
+
+# Or with pip | 或使用 pip
+pip install -e .
+pip install pytest pytest-cov black ruff
 
 # Run tests | 运行测试
 pytest
+
+# By default tests that download the model are deselected | 默认跳过需要下载模型的测试
+# Run them explicitly (requires network / model download) | 显式运行慢速测试（需要联网/下载模型）
+pytest -m slow
 
 # Code formatting | 代码格式化
 black src tests

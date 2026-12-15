@@ -4,6 +4,7 @@ from pathlib import Path
 from typing import Optional
 import typer
 from rich.console import Console
+from rich.markup import escape
 
 from .core import ToxicityScorer
 from .visualizer import GaugeVisualizer
@@ -28,13 +29,17 @@ def score(
         text = typer.prompt("请输入要检测的文本")
 
     if file and not file.exists():
-        console.print(f"[red]错误: 文件不存在: {file}[/red]")
+        console.print(f"[red]错误: 文件不存在: {escape(str(file))}[/red]")
         raise typer.Exit(1)
 
     # 初始化评分器
-    with console.status("[bold green]正在加载模型..."):
+    if no_animation:
         scorer = ToxicityScorer(model_name=model)
         scorer.load_model()
+    else:
+        with console.status("[bold green]正在加载模型..."):
+            scorer = ToxicityScorer(model_name=model)
+            scorer.load_model()
 
     # 单文本模式
     if text:
@@ -50,8 +55,11 @@ def score(
             console.print("[yellow]警告: 文件为空[/yellow]")
             raise typer.Exit(0)
 
-        with console.status(f"[bold green]正在处理 {len(texts)} 条文本..."):
+        if no_animation:
             scores = scorer.score_batch(texts)
+        else:
+            with console.status(f"[bold green]正在处理 {len(texts)} 条文本..."):
+                scores = scorer.score_batch(texts)
 
         if batch:
             results = list(zip(texts, scores))
@@ -69,7 +77,7 @@ def download(
     model: str = typer.Option("unitary/toxic-bert", "--model", "-m", help="要下载的模型")
 ):
     """预下载模型"""
-    console.print(f"[bold green]正在下载模型: {model}[/bold green]")
+    console.print(f"[bold green]正在下载模型: {escape(model)}[/bold green]")
 
     with console.status("[bold green]下载中..."):
         scorer = ToxicityScorer(model_name=model)
@@ -83,7 +91,7 @@ def info():
     """显示缓存信息"""
     cache_dir = get_cache_dir()
 
-    console.print(f"[bold]缓存目录:[/bold] {cache_dir}")
+    console.print(f"[bold]缓存目录:[/bold] {escape(str(cache_dir))}")
 
     if cache_dir.exists():
         models_dir = cache_dir / "models"
@@ -91,7 +99,7 @@ def info():
             models = list(models_dir.iterdir())
             console.print(f"\n[bold]已缓存的模型:[/bold] {len(models)}")
             for model_path in models:
-                console.print(f"  - {model_path.name}")
+                console.print(f"  - {escape(model_path.name)}")
         else:
             console.print("\n[yellow]暂无缓存的模型[/yellow]")
     else:

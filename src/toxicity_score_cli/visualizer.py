@@ -4,6 +4,7 @@ from typing import List, Tuple
 from rich.console import Console
 from rich.panel import Panel
 from rich.table import Table
+from rich.markup import escape
 
 
 class GaugeVisualizer:
@@ -17,7 +18,7 @@ class GaugeVisualizer:
         elif score < 0.5:
             return "yellow"
         elif score < 0.7:
-            return "orange"
+            return "orange1"
         else:
             return "red"
 
@@ -44,12 +45,14 @@ class GaugeVisualizer:
         filled = int(score * bar_length)
         bar = "█" * filled + "░" * (bar_length - filled)
 
+        display_text = escape(text[:100] + ("..." if len(text) > 100 else ""))
+
         content = f"""[{color}]{bar}[/{color}]
 
 分数: [{color}]{score:.3f}[/{color}]
 状态: [{color}]{status}[/{color}]
 
-文本: {text[:100]}{"..." if len(text) > 100 else ""}"""
+文本: {display_text}"""
 
         return Panel(
             content,
@@ -70,7 +73,7 @@ class GaugeVisualizer:
             status = GaugeVisualizer.get_status(score)
             display_text = text[:50] + "..." if len(text) > 50 else text
             table.add_row(
-                display_text,
+                escape(display_text),
                 f"[{color}]{score:.3f}[/{color}]",
                 f"[{color}]{status}[/{color}]"
             )

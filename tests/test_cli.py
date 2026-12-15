@@ -33,3 +33,27 @@ def test_info_command():
     result = runner.invoke(app, ["info"])
     assert result.exit_code == 0
     assert "缓存目录" in result.stdout
+
+
+def test_no_animation_skips_progress_spinner(monkeypatch):
+    """--no-animation 应真正关闭加载/处理进度指示。"""
+    from toxicity_score_cli import cli as cli_module
+
+    class DummyScorer:
+        def __init__(self, model_name=None, **kwargs):
+            self.model_name = model_name
+
+        def load_model(self):
+            pass
+
+        def score(self, text):
+            return 0.1
+
+    def unexpected_status(*args, **kwargs):
+        raise AssertionError("console.status should not be used with --no-animation")
+
+    monkeypatch.setattr(cli_module, "ToxicityScorer", DummyScorer)
+    monkeypatch.setattr(cli_module.console, "status", unexpected_status)
+
+    result = runner.invoke(app, ["score", "--no-animation", "hello"])
+    assert result.exit_code == 0
